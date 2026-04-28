@@ -407,7 +407,7 @@
 
 <div class="footnote" id="fn6">
   <span class="fn-num">6</span>
-  The parallel to current AI systems is legal, not metaphorical. Model weights for frontier systems are proprietary trade secrets. Alexander et al. flag this as the "black box problem" (p.&nbsp;14): interpretability is difficult "even when one has transparent access to a model's inner workings… and all the more so when one does not, which is often the case when model parameters involve proprietary information that companies resist disclosing." See also Pasquale, F., <em>The Black Box Society</em> (Harvard University Press 2015); Selbst, A.D. &amp; Barocas, S., "The Intuitive Appeal of Explainable Machines," 87 <em>Fordham L. Rev.</em> 1085 (2018); Selbst, A.D., "Negligence and AI's Human Users," 100 <em>B.U. L. Rev.</em> 1315 (2020).
+  The parallel to current AI systems is legal, not metaphorical. Model weights for frontier systems are proprietary trade secrets. Alexander et al. note that this aggravates the "black box problem" (p.&nbsp;14): interpretability is difficult "even when one has transparent access to a model's inner workings… and all the more so when one does not, which is often the case when model parameters involve proprietary information that companies resist disclosing." See also Pasquale, F., <em>The Black Box Society</em> (Harvard University Press 2015); Selbst, A.D. &amp; Barocas, S., "The Intuitive Appeal of Explainable Machines," 87 <em>Fordham L. Rev.</em> 1085 (2018); Selbst, A.D., "Negligence and AI's Human Users," 100 <em>B.U. L. Rev.</em> 1315 (2020).
 </div>
 
 <div class="footnote" id="fn7">
@@ -427,7 +427,7 @@
 
 <div class="footnote" id="fn10">
   <span class="fn-num">10</span>
-  "Differentiated proxies" — instruments that reveal activation-level information without exposing full architectural details — represent the best-case detection infrastructure. If AI companies were to provide partial windows into internal states (e.g., activation summaries, layer-level statistics, or API-accessible probing interfaces), detection would become far more tractable. No such tools are currently available from any major AI lab.
+  Output-layer signals like logprobs — available via OpenAI's API — represent a limited existing precedent, but no major AI lab currently exposes mid-network activation data, layer-level statistics, or probing interfaces for their proprietary models. Instruments that provide partial windows into internal states (e.g., activation summaries or layer-level statistics for intermediate representations) would make detection far more tractable without requiring full architectural disclosure. No such tools exist for closed models.
 </div>
 
 <div class="footnote" id="fn11">
