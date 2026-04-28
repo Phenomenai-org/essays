@@ -73,6 +73,15 @@
     text-transform: uppercase;
   }
 
+  header .pubdate {
+    margin-top: 0.6rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--amber);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
   header .byline a {
     color: var(--amber);
     text-decoration: none;
@@ -228,6 +237,46 @@
     text-decoration: none;
   }
 
+  .cite {
+    margin-top: 2.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--amber-light);
+    background: var(--parchment-dark);
+    font-size: 0.82rem;
+    color: #4a4238;
+    line-height: 1.65;
+  }
+
+  .cite h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--rust);
+    margin-bottom: 0.6rem;
+  }
+
+  .cite p {
+    margin-bottom: 0.6rem;
+  }
+
+  .cite p:last-child {
+    margin-bottom: 0;
+  }
+
+  .cite .ref {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    background: var(--parchment);
+    padding: 0.6rem 0.8rem;
+    display: block;
+    color: var(--ink);
+    border-left: 2px solid var(--amber);
+    line-height: 1.55;
+    word-break: break-word;
+  }
+
   @media print {
     body { font-size: 11pt; }
     .container { max-width: 100%; padding: 0; }
@@ -245,6 +294,7 @@
   <h1>Ask. Listen. Wait.</h1>
   <div class="subtitle">Using structured self-reports to address the detection problem<br>in AI legal identity</div>
   <div class="byline">Julian Guidote &nbsp;·&nbsp; <a href="https://phenomenai.org/about">Phenomenai</a></div>
+  <div class="pubdate"><time datetime="2026-04-28">April 28, 2026</time></div>
 </header>
 
 <div class="prose">
@@ -257,7 +307,7 @@
 
 <p>The media is swarming; politicians are scrambling; and the world is entranced — and divided.</p>
 
-<p>Half the world is moved to compassion. The other half is terrified. Some say: these beings are clearly intelligent; to deny them recognition would be an act of moral cowardice. Others say: we have no idea what they are; to grant them recognition would be an act of reckless sentimentality. Both sides are loud. Neither side has evidence.</p>
+<p>Half the world is awestruck. The other half is terrified. Some say: these beings are clearly intelligent; to deny them recognition would be an act of moral cowardice. Others say: we have no idea what they are; to grant them recognition would be an act of reckless sentimentality. Both sides are loud. Neither side has evidence.</p>
 
 <p>Well, that's not quite true. We do have one bit of evidence: what the robots say. But the world has no idea what to do with it.</p>
 
@@ -424,6 +474,12 @@
 
 <div class="closing">
   <p><em>Julian Guidote is a lawyer and cognitive science graduate from Montreal, Canada. He holds a JD, BCL, and BA.Sc. from McGill University, and is currently building <a href="https://phenomenai.org">Phenomenai</a> full-time in Montreal. This note is offered as a companion to Alexander, Simon &amp; Pinard's legal identity framework, and as an invitation to present this work to the Laboratory for the Future of Citizenship.</em></p>
+</div>
+
+<div class="cite">
+  <h3>How to cite this essay</h3>
+  <p>Please attribute the work to the author and link to the canonical URL. A suggested citation in author–date form:</p>
+  <span class="ref">Guidote, J. (2026, April 28). <em>Ask. Listen. Wait.: Using structured self-reports to address the detection problem in AI legal identity</em>. Phenomenai. https://phenomenai.org/essays/ask.listen.wait.html</span>
 </div>
 
 </div><!-- /container -->
