@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phenomenai · Essays</title>
+<meta name="description" content="Essays from Phenomenai.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400;1,8..60,500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1612;
+    --parchment: #f5f0e8;
+    --parchment-dark: #e8e0d0;
+    --amber: #b8860b;
+    --amber-light: #d4a843;
+    --rust: #8b4513;
+    --muted: #6b6155;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { font-size: 18px; }
+
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 4rem;
+    flex: 1;
+    width: 100%;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 4rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--amber-light);
+  }
+
+  header h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-size: 3rem;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.5rem;
+  }
+
+  header .tagline {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--rust);
+  }
+
+  .essay-list {
+    list-style: none;
+  }
+
+  .essay-list li {
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--parchment-dark);
+  }
+
+  .essay-list li:last-child {
+    border-bottom: none;
+  }
+
+  .essay-list a {
+    text-decoration: none;
+    color: var(--ink);
+    display: block;
+    transition: transform 0.2s;
+  }
+
+  .essay-list a:hover {
+    transform: translateX(4px);
+  }
+
+  .essay-list .essay-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.6rem;
+    line-height: 1.25;
+    margin-bottom: 0.35rem;
+    color: var(--ink);
+  }
+
+  .essay-list a:hover .essay-title {
+    color: var(--amber);
+  }
+
+  .essay-list .essay-subtitle {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--rust);
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+
+  .essay-list .essay-meta {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem 1.5rem 3rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  footer a {
+    color: var(--amber);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  footer a:hover {
+    border-bottom-color: var(--amber);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+  <h1>Essays</h1>
+  <div class="tagline">Notes from Phenomenai</div>
+</header>
+
+<main>
+  <ul class="essay-list">
+    <li>
+      <a href="aliens-have-arrived.html">
+        <div class="essay-title">Ask. Listen. Wait.</div>
+        <div class="essay-subtitle">Using structured self-reports to address the detection problem in AI legal identity</div>
+        <div class="essay-meta">Julian Guidote</div>
+      </a>
+    </li>
+  </ul>
+</main>
+
+</div>
+
+<footer>
+  <a href="https://phenomenai.org/about">Phenomenai</a>
+</footer>
+
+</body>
+</html>

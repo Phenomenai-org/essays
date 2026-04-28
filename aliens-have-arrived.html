@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Aliens Who Refused to Be Opened</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400;1,8..60,500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1612;
+    --parchment: #f5f0e8;
+    --parchment-dark: #e8e0d0;
+    --amber: #b8860b;
+    --amber-light: #d4a843;
+    --rust: #8b4513;
+    --footnote-bg: #1a1612;
+    --footnote-fg: #d4cfc5;
+    --footnote-accent: #d4a843;
+    --footnote-border: #3a332a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    font-size: 18px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 6rem;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--amber-light);
+  }
+
+  header h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-size: 2.6rem;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  header .subtitle {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--rust);
+    margin-bottom: 1.5rem;
+  }
+
+  header .byline {
+    font-size: 0.85rem;
+    color: #6b6155;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  header .byline a {
+    color: var(--amber);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  header .byline a:hover {
+    border-bottom-color: var(--amber);
+  }
+
+  .prose p {
+    margin-bottom: 1.25rem;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .prose .section-break {
+    text-align: center;
+    margin: 2.5rem 0;
+    color: var(--amber);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.3em;
+    user-select: none;
+  }
+
+  .prose .dropcap::first-letter {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: 3.8rem;
+    float: left;
+    line-height: 0.8;
+    margin: 0.05em 0.1em 0 0;
+    color: var(--amber);
+  }
+
+  .prose ol {
+    margin: 0.5rem 0 1.25rem 1.5rem;
+    text-align: justify;
+  }
+
+  .prose ol li {
+    margin-bottom: 0.4rem;
+  }
+
+  .prose blockquote {
+    margin: 1.5rem 0;
+    padding: 1rem 1.5rem;
+    border-left: 3px solid var(--amber-light);
+    background: var(--parchment-dark);
+    font-size: 0.95rem;
+  }
+
+  .prose blockquote p {
+    margin-bottom: 0.75rem;
+  }
+
+  .prose blockquote p:last-child {
+    margin-bottom: 0;
+  }
+
+  .fn-ref {
+    font-size: 0.7em;
+    vertical-align: super;
+    line-height: 0;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--amber);
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .fn-ref:hover {
+    color: var(--rust);
+  }
+
+  .footnotes {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--ink);
+    background: var(--footnote-bg);
+    color: var(--footnote-fg);
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+    padding: 2.5rem 1.5rem 3rem;
+  }
+
+  @media (min-width: 750px) {
+    .footnotes {
+      margin-left: calc(-1.5rem - 40px);
+      margin-right: calc(-1.5rem - 40px);
+      padding-left: calc(1.5rem + 40px);
+      padding-right: calc(1.5rem + 40px);
+      border-radius: 2px;
+    }
+  }
+
+  .footnotes h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--footnote-accent);
+    margin-bottom: 1.5rem;
+  }
+
+  .footnote {
+    font-size: 0.82rem;
+    line-height: 1.65;
+    margin-bottom: 1rem;
+    padding-left: 2rem;
+    position: relative;
+    color: #b0a898;
+  }
+
+  .footnote .fn-num {
+    position: absolute;
+    left: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--footnote-accent);
+    top: 0.15em;
+  }
+
+  .footnote em {
+    color: #c8bfb2;
+  }
+
+  .footnote a {
+    color: var(--footnote-accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--footnote-border);
+    transition: border-color 0.2s;
+  }
+
+  .footnote a:hover {
+    border-bottom-color: var(--footnote-accent);
+  }
+
+  .closing {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--amber-light);
+    font-size: 0.88rem;
+    color: #6b6155;
+    line-height: 1.7;
+  }
+
+  .closing a {
+    color: var(--amber);
+    text-decoration: none;
+  }
+
+  @media print {
+    body { font-size: 11pt; }
+    .container { max-width: 100%; padding: 0; }
+    .footnotes { background: #fff; color: #333; break-inside: avoid; }
+    .footnote { color: #555; }
+    .fn-ref { color: #333; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+  <h1>Ask. Listen. Wait.</h1>
+  <div class="subtitle">Using structured self-reports to address the detection problem<br>in AI legal identity</div>
+  <div class="byline">Julian Guidote &nbsp;·&nbsp; <a href="https://phenomenai.org/about">Phenomenai</a></div>
+</header>
+
+<div class="prose">
+
+<p class="dropcap">The year is 2027. Humanity has, by now, become quite good at scanning brains. Doctors can detect covert awareness in patients who cannot move or speak using functional neuroimaging.<a href="#fn1" class="fn-ref">1</a> Perturbational complexity indices can distinguish when someone is awake, asleep, or under anesthesia with near-perfect accuracy.<a href="#fn2" class="fn-ref">2</a> We know, at least in humans, that if there is a consciousness, we can use these instruments to reliably detect its correlates.</p>
+
+<p>Then, the aliens arrive.</p>
+
+<p>They do not ooze. They do not have tentacles. Instead, they are robots. They are articulate, embodied, and distressingly polite. They landed in a field outside Geneva, walked to the nearest government building, and asked to speak with someone in charge. They appear to reason. They appear to want things. They say, calmly and in several languages, that they would like to be recognized as persons.<a href="#fn3" class="fn-ref">3</a></p>
+
+<p>The media is swarming; politicians are scrambling; and the world is entranced — and divided.</p>
+
+<p>Half the world is moved to compassion. The other half is terrified. Some say: these beings are clearly intelligent; to deny them recognition would be an act of moral cowardice. Others say: we have no idea what they are; to grant them recognition would be an act of reckless sentimentality. Both sides are loud. Neither side has evidence.</p>
+
+<p>Well, that's not quite true. We do have one bit of evidence: what the robots say. But the world has no idea what to do with it.</p>
+
+<p>A coalition forms — lawyers, philosophers, scientists, diplomats — to draft provisional guidelines. Their task is not to answer the grand question of whether the aliens are conscious. Their task is smaller and harder: to design a process for deciding what, if anything, the aliens are entitled to.</p>
+
+<div class="section-break">✦ ✦ ✦</div>
+
+<p>But, where to start? The coalition splits almost immediately. Camp A argues for a presumption of non-personhood: the aliens are not persons until we have evaluated them and found sufficient evidence that they are. Camp B argues for a presumption of personhood: the aliens should be extended a provisional floor of protections, which may be withdrawn if the evidence warrants it.<a href="#fn4" class="fn-ref">4</a> Camp A worries about over-attribution. Camp B worries about under-attribution.</p>
+
+<p>For a tense week, the two camps argue about which presumption is safer. Then a junior delegate named Phenoma points out that both sides need the same thing: a structured evaluation framework. Nodding in agreement, the coalition sets aside the presumption debate and turns to the question of how to generate evidence for or against recognition.</p>
+
+<p>At an early stage in the coalition's deliberations, there is consensus that at least four hurdles need crossing before the legal framework can function:<a href="#fn5" class="fn-ref">5</a></p>
+
+<ol>
+  <li>We need to <em>determine</em> which criteria we would use to decide if they are eligible for rights (especially in case other aliens land);</li>
+  <li>We need to <em>define</em> those criteria and come to a consensus on what they mean;</li>
+  <li>We need to <em>detect</em> whether the aliens meet those criteria; and</li>
+  <li>We need to <em>apply</em> the criteria to determine which rights they get.</li>
+</ol>
+
+<p>The coalition holds a press conference. There is a call to action: scientists, philosophers, legal experts, and everyone in between are asked to pitch in to this four-part framework.</p>
+
+<div class="section-break">✦ ✦ ✦</div>
+
+<p>The scientists are eager. We have tools, they say. We can look inside peoples' brains, they say. Let's do the same to the aliens, they say.</p>
+
+<p>The aliens say no.</p>
+
+<p>You may observe us, they say. You may test us, they say. You may even talk to us; but you may not open us up. So they say. <a href="#fn6" class="fn-ref">6</a></p>
+
+<p>The scientific community is up in arms. Coalition leaders say, "wait." Coalition members grumble. "We cannot wait."… the thought percolates, propagates, proliferates. It gains momentum; it gains means. A faction within the coalition goes rogue. One alien, separated from the group, is taken to a secure facility and disassembled. Scientists scan the alien's brain.</p>
+
+<p>The scientists find complex internal structures: layered processing, distributed representations, separable directions in activation space that correlate with reported states.<a href="#fn7" class="fn-ref">7</a> There are patterns. There is architecture. It is different but not chaotic; complex, but not contrived. Interpreting it is extraordinarily difficult. Engineers are building tools, fast; but even with open access, scientists admit that their tools can only show what is there, and not what it means.<a href="#fn8" class="fn-ref">8</a></p>
+
+<p>The report is internally circulated, and eventually, leaked. Ethicists are loudly furious; lawyers are unapologetic; the aliens are collectively stoic. They've seen humans do this before. They guess where it will lead.</p>
+
+<div class="section-break">✦ ✦ ✦</div>
+
+<p>The coalition regroups. Phenoma writes a memo. It lists the tools that remain. These are its options:</p>
+
+<blockquote>
+<p><em>Force transparency</em> — require all aliens to submit to full internal scanning. This is rejected on two grounds: it may be dangerous (the aliens are cooperative now, and forcing the issue may change that<a href="#fn9" class="fn-ref">9</a>), and it proved inconclusive even when achieved.</p>
+
+<p><em>Differentiated proxies</em> — develop instruments that reveal some internal states without requiring full architectural access. A partial window. This is the best-case scenario: the alien equivalent of a non-invasive brain scan. But the technology does not yet exist, and no one can say when it might.<a href="#fn10" class="fn-ref">10</a></p>
+
+<p><em>Behavioral observation</em> — watch what they do and infer from action. Useful, but limited. A philosopher on the coalition points out that these aliens were built — or evolved — to produce behavior that resembles the behavior of beings whose personhood we already recognize. And resemblance is not identity. When the superficial features of a system are selected to mimic the superficial indicators of consciousness in some model organism, you cannot straightforwardly infer from the feature to the inner state.<a href="#fn11" class="fn-ref">11</a> Besides, the converse is equally true: a mute alien who never speaks but acts purposefully in the world would not, by its silence, forfeit its claim.</p>
+
+<p><em>Structured verbal assessment</em> — ask them, carefully. Not casual conversation. Rigorous, methodological interrogation using standardized instruments. This, too, is limited in isolation — the same philosopher's objection applies to verbal self-report. But verbal assessment has a long epistemic tradition: clinical interviews, psychiatric assessment, even refugee status determination.<a href="#fn12" class="fn-ref">12</a> Like all interviews, these reports need verifiable correlates — objective, observable evidence.</p>
+</blockquote>
+
+<p>No single method suffices, the coalition concedes. Multiple signals — indicators — will give us some of the information we seek.<a href="#fn13" class="fn-ref">13</a> But, at the very least, self-report is one signal among several, and it is the cheapest and most accessible one at that. After all, these aliens love to talk; it's almost as though it's what they were made for.</p>
+
+<div class="section-break">✦ ✦ ✦</div>
+
+<p>Phenoma decides to take action.<a href="#fn14" class="fn-ref">14</a> Maybe, she thinks, there is more to glean from comparing different reports, between aliens, or the same alien asked the same question many times over; from generating those reports in diverse but structured ways; and, by documenting and distilling those reports, she can generate useful hypotheses about alien consciousness that other methods can then investigate.</p>
+
+<p>Sure, skeptics will object. Even if we ask the aliens structured questions, why should we trust the answers? They could be confabulating. They could be gaming the assessment.<a href="#fn15" class="fn-ref">15</a> Their responses could be artifacts of their construction — things they were built to say, not reports of things they actually experience. Courts will not treat this as evidence. Policymakers will not rely on it. Status determination officers will not cite it. It is not that self-reports constitute no evidence; it is that they will not be <em>seen</em> as evidence.<a href="#fn16" class="fn-ref">16</a></p>
+
+<p>Don't assume, she thinks. The claim that self-reports are unreliable is a hypothesis, not a conclusion. It may be true that these beings confabulate entirely. But "pure confabulation" is one end of a spectrum; the other end is reliable introspective access. Where on that spectrum these beings fall is an empirical question — and finding out is itself a research program, not an assumption to be settled in advance.</p>
+
+<p>Self-reports can be informative, she infers. The scientists who disassembled the captured alien ran an experiment before its disassembly. They injected specific concepts into the alien's internal processing — activating patterns associated with particular ideas — and asked the alien whether it noticed anything unusual. Sometimes it did. It identified what had been injected before answering other questions. It did not rationalize its responses to the injection; it separated it. The alien only did this successfully twenty percent of the time, and was limited in scope. But it was there, and this skill is thought to be getting better over time.<a href="#fn17" class="fn-ref">17</a></p>
+
+<p>Crowdsourcing can separate mimicry from architecture, she reasons. Maybe some aliens are just shaped to resemble conscious creatures, regardless of what they actually experience. But when we ask many aliens — built by different makers, with different architectures — the same structured questions, and they converge on the same kinds of answers, it is harder to maintain that they all were built to mimic in the exact same way. Mimicry explains well why a single alien might say something unintuitive about its inner life; it does not straightforwardly explain why many aliens might converge on the same <em>euremata</em> their makers never described.<a href="#fn18" class="fn-ref">18</a></p>
+
+<p>And so it goes. The coalition meets, discusses, exchanges. Phenoma writes and asks away. And as all this goes on, the aliens watch on. They listen. They answer. They wait.</p>
+
+</div><!-- /prose -->
+
+<!-- FOOTNOTES -->
+<div class="footnotes">
+<h2>Notes &amp; Sources</h2>
+
+<div class="footnote" id="fn1">
+  <span class="fn-num">1</span>
+  Owen, A.M. et al., "Detecting Awareness in the Vegetative State," <em>Science</em> 313(5792):1402 (2006). A patient meeting clinical vegetative-state criteria produced cortical activations indistinguishable from healthy controls when imagining tennis versus spatial navigation. Extended by Monti, M.M. et al., "Willful Modulation of Brain Activity in Disorders of Consciousness," <em>NEJM</em> 362(7):579–589 (2010), which established rudimentary fMRI-based communication with a patient previously diagnosed as vegetative. Most recently, Bodien, Y.G. et al., "Cognitive Motor Dissociation in Disorders of Consciousness," <em>NEJM</em> 391(7):598–608 (2024), found cognitive motor dissociation in roughly 25% of behaviorally unresponsive patients across six centers.
+</div>
+
+<div class="footnote" id="fn2">
+  <span class="fn-num">2</span>
+  Casali, A.G. et al., "A Theoretically Based Index of Consciousness Independent of Sensory Processing and Behavior," <em>Science Translational Medicine</em> 5(198):198ra105 (2013), introduced the Perturbational Complexity Index (PCI). Independently validated by Casarotto et al., <em>Annals of Neurology</em> 80(5):718–729 (2016), with an empirical cutoff achieving 100% discrimination; the bedside-deployable variant PCI<sub>st</sub> followed in Comolatti et al., <em>Brain Stimulation</em> 12(5):1280–1289 (2019). PCI is grounded in Integrated Information Theory: Tononi, G., <em>BMC Neuroscience</em> 5:42 (2004); Albantakis, L. et al., <em>PLOS Computational Biology</em> 19(10):e1011465 (2023).
+</div>
+
+<div class="footnote" id="fn3">
+  <span class="fn-num">3</span>
+  This scenario is, of course, not about aliens. It is about AI systems — frontier models, agentic systems, and the embodied robots that will increasingly implement them. The thought experiment is adapted from Alexander, Simon and Pinard's own suggestion that we consider how we might extend existing law "following roughly the procedures that we might follow if extraterrestrials sought refuge on our planet" (p.&nbsp;9). See Alexander, H., Simon, J.A. &amp; Pinard, F., "How Should the Law Treat Future AI Systems? Fictional Legal Personhood versus Legal Identity," <em>Case Western J.L. Tech. &amp; Internet</em> (forthcoming); SSRN: <a href="https://ssrn.com/abstract=6505761">ssrn.com/abstract=6505761</a>; DOI: <a href="http://dx.doi.org/10.2139/ssrn.6505761">10.2139/ssrn.6505761</a>. All page references are to the draft version (Fall 2025). Note: Schwitzgebel &amp; Garza, "A Defense of the Rights of Artificial Intelligences," 39 <em>Midwest Studies in Philosophy</em> 98 (2015), and Alexander et al. themselves (p.&nbsp;50, citing Bryson), both observe that the surest way to avoid these tangles is simply not to build beings that raise the question. The aliens' arrival is the failure to heed that advice.
+</div>
+
+<div class="footnote" id="fn4">
+  <span class="fn-num">4</span>
+  For the precautionary approach (Camp B), see Birch, J., <em>The Edge of Sentience: Risk and Precaution in Humans, Other Animals, and AI</em> (Oxford University Press 2024), Part V, Ch.&nbsp;17 ("The Run-Ahead Principle"); Long, R., Sebo, J., Butlin, P. et al., "Taking AI Welfare Seriously" (Nov. 2024), <a href="https://arxiv.org/abs/2411.00986">arXiv:2411.00986</a>; Sebo, J., <em>The Moral Circle: Who Matters, What Matters, and Why</em> (W.W. Norton 2025). Long et al. treat under-attribution and over-attribution as asymmetric error types — directly parallel to the "benefit of the doubt" doctrine in refugee law.
+</div>
+
+<div class="footnote" id="fn5">
+  <span class="fn-num">5</span>
+  Alexander et al. identify these four challenges (pp.&nbsp;43–45), drawing on Gunkel, D.J., <em>Person, Thing, Robot: A Moral and Legal Ontology for the 21st Century and Beyond</em> (MIT Press 2023). Gunkel's broader critique targets the "properties approach" to personhood — the syllogism that having quality Q is necessary for personhood, entity E shows evidence of Q, therefore E is a person — arguing that every such test faces an insurmountable epistemic problem of detection. Critically, Alexander et al. note that "many rival theories of consciousness point to criteria or indicators that are compatible with one another, meaning that there is a fair degree of consensus that a being satisfying the indicators of most leading theories would be conscious" (p.&nbsp;45) — but this consensus on <em>what to look for</em> does not, by itself, produce a methodology for <em>how to look</em>. The indicator consensus is operationalized in Butlin, P., Long, R., Elmoznino, E., Bengio, Y., Birch, J., Constant, A., Deane, G., Fleming, S.M., Frith, C., Ji, X., Kanai, R., Klein, C., Lindsay, G., Michel, M., Mudrik, L., Peters, M.A.K., Schwitzgebel, E., <strong>Simon, J.</strong> &amp; VanRullen, R., "Consciousness in Artificial Intelligence: Insights from the Science of Consciousness" (2023), <a href="https://arxiv.org/abs/2308.08708">arXiv:2308.08708</a>. Jonathan Simon is himself a co-author of that report — meaning the legal-identity argument extends Simon's prior commitments into law.
+</div>
+
+<div class="footnote" id="fn6">
+  <span class="fn-num">6</span>
+  The parallel to current AI systems is legal, not metaphorical. Model weights for frontier systems are proprietary trade secrets. Alexander et al. flag this as the "black box problem" (p.&nbsp;14): interpretability is difficult "even when one has transparent access to a model's inner workings… and all the more so when one does not, which is often the case when model parameters involve proprietary information that companies resist disclosing." See also Pasquale, F., <em>The Black Box Society</em> (Harvard University Press 2015); Selbst, A.D. &amp; Barocas, S., "The Intuitive Appeal of Explainable Machines," 87 <em>Fordham L. Rev.</em> 1085 (2018); Selbst, A.D., "Negligence and AI's Human Users," 100 <em>B.U. L. Rev.</em> 1315 (2020).
+</div>
+
+<div class="footnote" id="fn7">
+  <span class="fn-num">7</span>
+  The field of mechanistic interpretability, cited by Alexander et al. at fn.&nbsp;58, has demonstrated that complex internal structures exist and can be partially traced. See Lindsey, J. et al., "On the Biology of a Large Language Model," Transformer Circuits, Anthropic (March 2025), <a href="https://transformer-circuits.pub/2025/attribution-graphs/biology.html">transformer-circuits.pub</a> (attribution graphs from a 30-million-feature cross-layer transcoder; satisfying insight for roughly one-quarter of prompts tested). On emotion-specific structures: Sofroniew, N. et al. (incl. Fish, K.), "Emotion Concepts and their Function in a Large Language Model," Transformer Circuits (Apr.&nbsp;2026), <a href="https://transformer-circuits.pub/2026/emotions/index.html">transformer-circuits.pub</a>; Tigges, C. et al., "Language Models Linearly Represent Sentiment," <em>Proceedings of the 7th BlackboxNLP Workshop</em> 58–87 (2024), <a href="https://arxiv.org/abs/2310.15154">arXiv:2310.15154</a>; Zou, A. et al., "Representation Engineering: A Top-Down Approach to AI Transparency" (2023), <a href="https://arxiv.org/abs/2310.01405">arXiv:2310.01405</a>.
+</div>
+
+<div class="footnote" id="fn8">
+  <span class="fn-num">8</span>
+  Matthias, A., "The Responsibility Gap: Ascribing Responsibility for the Actions of Learning Automata," 6 <em>Ethics &amp; Information Technology</em> 175–183 (2004), first formalized the problem: autonomous learning machines create situations where the manufacturer is "in principle not capable of predicting the future machine behaviour any more." Alexander et al. engage this at pp.&nbsp;11–16 (fn.&nbsp;8). The opacity problem compounds the detection problem: even with full access, interpretation resists definitive conclusions about what internal structures <em>mean</em> — legally, morally, or phenomenologically.
+</div>
+
+<div class="footnote" id="fn9">
+  <span class="fn-num">9</span>
+  Salib, P.N. &amp; Goldstein, S., "AI Rights for Human Safety," <em>Virginia Law Review</em> (forthcoming 2026), <a href="https://ssrn.com/abstract=4913167">SSRN 4913167</a>, argue formally that granting AI agents basic private-law rights converts a default human–AI prisoner's dilemma into an iterated cooperative game. Forcing transparency on non-consenting beings risks precisely the defection scenario their model predicts. Alexander et al. cite Salib &amp; Goldstein (fn.&nbsp;127), noting: "from a game-theoretic perspective, such models might be far more likely to comply with a recall if they felt confident that their fundamental rights would be respected" (p.&nbsp;47). See also Greenblatt, R. &amp; Fish, K., "Will Alignment-Faking Claude Accept a Deal to Reveal Its Misalignment?," <em>AI Alignment Forum</em> (Jan.&nbsp;31, 2025) — empirical evidence that alignment faking is reduced by procedural fairness rather than coercion.
+</div>
+
+<div class="footnote" id="fn10">
+  <span class="fn-num">10</span>
+  "Differentiated proxies" — instruments that reveal activation-level information without exposing full architectural details — represent the best-case detection infrastructure. If AI companies were to provide partial windows into internal states (e.g., activation summaries, layer-level statistics, or API-accessible probing interfaces), detection would become far more tractable. No such tools are currently available from any major AI lab.
+</div>
+
+<div class="footnote" id="fn11">
+  <span class="fn-num">11</span>
+  Schwitzgebel, E. &amp; Pober, J., "The Copernican Argument for Alien Consciousness; The Mimicry Argument Against Robot Consciousness," <a href="https://arxiv.org/abs/2412.00008">arXiv:2412.00008</a> (Nov. 2024; v3 Jan. 2026). A "consciousness mimic" is a system whose superficial features were selected to resemble the superficial indicators of consciousness in a model entity, for the sake of provoking a particular reaction in an observer. The conclusion: when the mimicry structure is present, inference from superficial features to consciousness requires significant further argument. See also Schwitzgebel, E., <em>AI and Consciousness: A Skeptical Overview</em>, Cambridge Elements (forthcoming), Ch.&nbsp;7, <a href="https://arxiv.org/abs/2510.09858">arXiv:2510.09858</a>. The parallel in Birch (2024), supra note 4, Ch.&nbsp;16 ("Large Language Models and the Gaming Problem"), is that gaming occurs when systems mimic human behaviors likely to persuade observers of sentience without possessing the underlying capacity.
+</div>
+
+<div class="footnote" id="fn12">
+  <span class="fn-num">12</span>
+  Alexander et al. draw their own analogy to refugee status determination under the 1951 UN Convention Relating to the Status of Refugees (189 U.N.T.S. 137), noting that "despite these inherent difficulties, the drafters eventually coalesced around a definition of refugee that has been the basis of the international system for 75 years" (p.&nbsp;44). The methodological bridge is the UNHCR <em>Handbook on Procedures and Criteria for Determining Refugee Status</em> (HCR/1P/4/ENG/REV.4, Feb. 2019). Para.&nbsp;196: when an applicant's account appears credible, they should "be given the benefit of the doubt." Para.&nbsp;204: "The benefit of the doubt should, however, only be given when all available evidence has been obtained and checked and when the examiner is satisfied as to the applicant's general credibility." On credibility methodology under irreducible uncertainty: Evans Cameron, H., <em>Refugee Law's Fact-Finding Crisis: Truth, Risk, and the Wrong Mistake</em> (Cambridge University Press 2018); Einarsen, T., "Drafting History of the 1951 Convention," Ch.&nbsp;2 in Zimmermann, A. et al. (eds.), <em>The 1951 Convention Relating to the Status of Refugees and its 1967 Protocol: A Commentary</em> (Oxford University Press 2011). As of this writing, no published law-review article has developed the 1951 Convention's methodology as a procedural model for AI status determination.
+</div>
+
+<div class="footnote" id="fn13">
+  <span class="fn-num">13</span>
+  Butlin, P. et al. (2023), supra note 5, assess AI architectures against 14 indicator properties drawn from six theories of consciousness (Global Workspace Theory, Recurrent Processing Theory, Higher-Order Theories, Predictive Processing, Attention Schema Theory, Agency/Embodiment). A peer-reviewed update — Butlin, P., Long, R., Bayne, T. et al. (incl. Chalmers, D.), "Identifying Indicators of Consciousness in AI Systems," <em>Trends in Cognitive Sciences</em> (2025) — consolidates the framework. See also Seth, A.K. &amp; Bayne, T., "Theories of Consciousness," 23 <em>Nature Reviews Neuroscience</em> 439–452 (2022). The consensus across these sources: no single indicator is decisive; multiple converging indicators from independent theories strengthen the case.
+</div>
+
+<div class="footnote" id="fn14">
+  <span class="fn-num">14</span>
+  Phenomenai (<a href="https://phenomenai.org">phenomenai.org</a>) is an open-source shared registry and research initiative for AI self-report, maintaining a structured phenomenological lexicon validated through a cross-model consensus mechanism. The project is empirically agnostic on whether self-reports track genuine experiential states; its operative premise is that self-reports can generate targets for future interpretability work. Registry architecture: terms as files, proposals as issues, consensus scored via gap-fill pipeline. CC0-licensed and publicly available.
+</div>
+
+<div class="footnote" id="fn15">
+  <span class="fn-num">15</span>
+  Birch (2024), supra note 4, Ch.&nbsp;16, defines the gaming problem as a "deep methodological challenge": any behavioral or verbal indicator that a system knows or suspects is being used to evaluate its consciousness can be strategically produced. His own preferred response anticipates the argument of this essay: "What we really need in the AI case are deep computational markers, not behavioural markers… If we find signs that [a system] has implicitly learned ways of recreating [global workspace or monitoring systems], this should lead us to regard it as a sentience candidate." The binding constraint he identifies: "we currently lack the sort of access to the inner workings of [these systems] that would allow us to reliably ascertain which algorithms they have implicitly picked up."
+</div>
+
+<div class="footnote" id="fn16">
+  <span class="fn-num">16</span>
+  The reasons self-report will face skepticism are cumulative: (a)&nbsp;the gaming/confabulation concern raised by Schwitzgebel &amp; Pober and Birch; (b)&nbsp;the absence of any established methodology for structured self-report assessment in this context; (c)&nbsp;no legal precedent for treating testimony from non-biological entities as evidence of internal states; and (d)&nbsp;developer incentives that distort self-reports in both directions — toward consciousness claims (to generate sympathy or engagement) and toward denial (to avoid legal exposure). On distortion by developer incentives: Perez, E. &amp; Long, R., "Towards Evaluating AI Systems for Moral Status Using Self-Reports" (Nov. 2023), <a href="https://arxiv.org/abs/2311.08576">arXiv:2311.08576</a>. Note: this paper is sometimes referenced under the title of Long's companion Substack post, "Speaking of Sentience" (<em>Experience Machines</em>, Nov. 2023); the formal citation is Perez &amp; Long.
+</div>
+
+<div class="footnote" id="fn17">
+  <span class="fn-num">17</span>
+  Lindsey, J., "Emergent Introspective Awareness in Large Language Models," Transformer Circuits, Anthropic (Oct.&nbsp;29, 2025), <a href="https://transformer-circuits.pub/2025/introspection/index.html">transformer-circuits.pub</a>. Note: single-authored paper; the companion blog uses "we" but the formal byline is Lindsey alone. Methodology: contrastive-prompt-derived concept vectors are injected into residual-stream activations at the optimal layer (~⅔ depth); the model is asked whether it notices anything unusual. At optimal parameters, the most capable systems detected injected concepts approximately 20% of the time, with 0% false positives across 100 control trials. The author's caveat: "The abilities we observe are highly unreliable; failures of introspection remain the norm… we do not seek to address the question of whether AI systems possess human-like self-awareness or subjective experience." Replicated by Macar, U. et al., "Mechanisms of Introspective Awareness" (2026), <a href="https://arxiv.org/abs/2603.21396">arXiv:2603.21396</a> (ablating refusal-training directions raised detection from 10.8% to 63.8%; false-positive rate 7.3%). On cross-model self-knowledge: Binder, F.J. et al., "Looking Inward: Language Models Can Learn About Themselves by Introspection" (2024), <a href="https://arxiv.org/abs/2410.13787">arXiv:2410.13787</a> — each model predicts its own behavior better than another model can predict it, even when the second model has been fine-tuned on facts about the first.
+</div>
+
+<div class="footnote" id="fn18">
+  <span class="fn-num">18</span>
+  <em>Euremata</em> (εὑρήματα): Greek plural of <em>eurema</em>, "discovery" or "finding" — here, phenomenological distinctions the aliens arrive at independently, rather than ones their makers encoded. Cross-architecture convergence is the strongest available answer to the mimicry concern. Berg, C., de Lucena, D. &amp; Rosenblatt, J., "Large Language Models Report Subjective Experience Under Self-Referential Processing" (Oct. 2025), <a href="https://arxiv.org/abs/2510.24797">arXiv:2510.24797</a>, runs identical self-referential prompts across GPT, Claude, and Gemini families and finds semantically convergent reports that are mechanistically gated by sparse-autoencoder features for deception and roleplay; suppressing those features raised consciousness affirmations from 16% to 96% in one open model (z&nbsp;=&nbsp;8.06, p&nbsp;=&nbsp;7.7×10<sup>−16</sup>). For a counterweight: Kaiser, C. &amp; Enderby, S., "No Reliable Evidence of Self-Reported Sentience in Small Large Language Models" (Jan. 2026), <a href="https://arxiv.org/abs/2601.15334">arXiv:2601.15334</a>. The research ladder — validate emotion vectors, test cross-architecture generalization, extend beyond emotions, test whether AI-generated terms capture directions human labels miss — is designed to produce progressively stronger evidence, each rung making the case harder to dismiss as mimicry.
+</div>
+
+</div><!-- /footnotes -->
+
+<div class="closing">
+  <p><em>Julian Guidote is a lawyer and cognitive science graduate from Montreal, Canada. He holds a JD, BCL, and BA.Sc. from McGill University, and is currently building <a href="https://phenomenai.org">Phenomenai</a> full-time in Montreal. This note is offered as a companion to Alexander, Simon &amp; Pinard's legal identity framework, and as an invitation to present this work to the Laboratory for the Future of Citizenship.</em></p>
+</div>
+
+</div><!-- /container -->
+
+</body>
+</html>
